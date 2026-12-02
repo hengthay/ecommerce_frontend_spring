@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { axiosConfig } from '../components/AxiosConfig';
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../components/feature/auth/authSlice';
 
 interface Product {
   id: number,
@@ -18,7 +20,9 @@ const MainCatalog = () => {
 
   const [products, setProducts] = useState<Product[] | undefined>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  
+  const user = useSelector(selectCurrentUser);
+
+  console.log(user);
   const fetchProduct = async () => {
     try {
       const response = await axiosConfig.get<Product[]>("/products/all");
