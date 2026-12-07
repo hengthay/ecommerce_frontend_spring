@@ -2,7 +2,7 @@ import React from 'react';
 import { LuX, LuShoppingBag, LuPlus, LuMinus, LuTrash2 } from 'react-icons/lu';
 import { Link } from 'react-router';
 
-export interface CartItem {
+interface CartItem {
   id: number;
   title: string;
   price: number;
@@ -31,16 +31,14 @@ const SideBar: React.FC<CartProps> = ({
     <>
       <div
         onClick={handleOpenCart}
-        className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] transition-opacity duration-300 ${
-          isCartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] transition-opacity duration-300 ${isCartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
       />
 
       <aside
         aria-label="Shopping bag"
-        className={`fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-surface border-l border-border-soft shadow-xl flex flex-col transition-transform duration-300 ease-in-out ${
-          isCartOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed top-0 right-0 z-50 h-full w-full max-w-sm bg-surface border-l border-border-soft shadow-xl flex flex-col transition-transform duration-300 ease-in-out ${isCartOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
       >
         <div className="px-6 py-4 border-b border-divider flex items-center justify-between">
           <div className="flex items-center gap-2">

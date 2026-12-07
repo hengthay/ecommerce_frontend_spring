@@ -1,49 +1,16 @@
 import axios, { AxiosError } from "axios";
 import { axiosConfig } from "../../AxiosConfig";
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-
-// Define User Type
-export interface User {
-  id: string | number;
-  name?: string;
-  email: string;
-  role?: "ADMIN" | "USER" | string;
-}
-
-// Type of response
-export interface AuthResponse {
-  token?: string;
-  accessToken?: string;
-  user?: User;
-}
-
-// Type of login
-export interface LoginCredentials {
-  email: string;
-  password: string;
-}
-
-// Type of register
-export interface RegisterCredentials {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword?: string;
-}
-
-export type AuthStatus = "idle" | "loading" | "succeeded" | "failed";
+import type { Status } from "../../interfaceContext/Status";
+import type { ApiErrorResponse } from "../../interfaceContext/ApiErrorReponse";
+import type { AuthResponse, LoginCredentials, RegisterCredentials, User } from "../../interfaceContext/Auth";
 
 // Type of AuthState
 export interface AuthState {
   userData: AuthResponse | null;
   user: User | null;
-  status: AuthStatus;
+  status: Status;
   error: string | null;
-}
-
-// Type of Message
-interface ApiErrorResponse {
-  message?: string;
 }
 
 // Extract data from localStorage
@@ -142,6 +109,7 @@ const authSlice = createSlice({
       state.userData = null;
       state.status = "idle";
       state.error = null;
+      state.user = null;
       localStorage.removeItem("userData")
     },
     resetAuthStatus: (state) => {
@@ -158,6 +126,10 @@ const authSlice = createSlice({
         state.error = null;
         state.status = 'succeeded';
         state.userData = action.payload;
+        
+        if (action.payload.user) {
+          state.user = action.payload.user;
+        }
 
         // Set token to localStorage
         localStorage.setItem("userData", JSON.stringify(action.payload));
@@ -174,9 +146,11 @@ const authSlice = createSlice({
         state.error = null;
         state.status = "succeeded";
         state.userData = action.payload;
+
         if (action.payload.user) {
           state.user = action.payload.user;
         }
+
         localStorage.setItem("userData", JSON.stringify(action.payload));
       })
       .addCase(registerUser.rejected, (state, action) => {

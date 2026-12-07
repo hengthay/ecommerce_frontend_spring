@@ -3,10 +3,11 @@ import type { Product } from '../interfaceContext/Product';
 
 interface ProductProps {
   product: Product,
-  isSmallScreen: boolean
+  isSmallScreen: boolean,
+  addItemToCart: (productId: number, quantity: number) => void
 }
 
-const ProductCard = ({ product, isSmallScreen } : ProductProps) => {
+const ProductCard = ({ product, isSmallScreen, addItemToCart }: ProductProps) => {
   return (
     <>
       <article
@@ -49,7 +50,7 @@ const ProductCard = ({ product, isSmallScreen } : ProductProps) => {
           <button
             type="button"
             disabled={product.stock <= 0}
-            onClick={() => alert("Product Added to Cart")}
+            onClick={() => addItemToCart(product.id, 1)}
             className="inline-flex items-center gap-1 rounded-md bg-emerald-900 hover:bg-emerald-950 disabled:bg-border disabled:cursor-not-allowed px-2.5 py-2 text-[11px] font-semibold text-white transition-colors cursor-pointer"
           >
             <LuPlus className="w-3 h-3" />
