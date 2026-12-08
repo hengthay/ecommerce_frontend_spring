@@ -18,6 +18,9 @@ const NavBar: React.FC<NavBarProps> = ({
   handleOpenCart,
   isAuthenticated = false,
 }) => {
+
+  console.log("Cart Quantity: ", cartCount);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
 
@@ -78,7 +81,7 @@ const NavBar: React.FC<NavBarProps> = ({
               <LuShoppingBag className="w-4 h-4 stroke-[1.8]" />
 
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-primary text-[10px] font-semibold text-white flex items-center justify-center">
+                <span className="absolute -top-px -right-px min-w-4 h-4 px-1 rounded-full bg-primary text-[10px] font-semibold text-white flex items-center justify-center">
                   {cartCount}
                 </span>
               )}

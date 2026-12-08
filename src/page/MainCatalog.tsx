@@ -9,9 +9,9 @@ import ProductNotFound from '../components/products/ProductNotFound';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchAllProducts, selectAllProducts, selectProductStatus } from '../components/feature/products/productSlice';
 import type { AppDispatch } from '../app/store';
-import { addGuestCartItem, addItemToCart, resetCartStatus, selectGuestCarts, selectMyCarts } from '../components/feature/carts/cartSlice';
-import Swal from 'sweetalert2';
+import { selectGuestCarts, selectMyCarts } from '../components/feature/carts/cartSlice';
 import { getCurrentUser, selectAuthStatus, selectCurrentUser, selectUserToken } from '../components/feature/auth/authSlice';
+import useCartActions from '../components/hooks/useCartAction';
 
 
 const benefits: Benefit[] = [
@@ -108,8 +108,6 @@ const MainCatalog = () => {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    if (!query) return products;
-
     return products.filter((product) => {
       const matchesCategory =
         selectedCategory === 'All pieces' ||
@@ -124,55 +122,8 @@ const MainCatalog = () => {
     });
   }, [products, selectedCategory, searchQuery]);
 
-  const handleOnAddItemToCart = async (productId: number, quantity: number) => {
-    try {
-
-      if (isAuthenticated) {
-        await dispatch(addItemToCart({ productId, quantity })).unwrap();
-
-        dispatch(resetCartStatus());
-      } else {
-        const product = products.find((p) => p.id === productId);
-
-        if (!product) {
-          Swal.fire({
-            title: "Failed",
-            text: "Product failed to add to cart",
-            icon: 'error',
-            timer: 1500,
-          })
-        }
-
-        dispatch(addGuestCartItem({
-          id: `guest-${product?.id}-${Date.now()}`,
-          cartId: "guest-cart",
-          product: {
-            id: Number(product?.id),
-            title: String(product?.title),
-            price: Number(product?.price),
-            imageUrl: String(product?.imageUrl),
-          },
-          quantity,
-          totalPrice: Number(product?.price) * quantity,
-        }))
-      }
-
-      Swal.fire({
-        title: "Successfully",
-        text: "Product added to cart",
-        icon: 'success',
-        timer: 2000,
-      })
-    } catch (error) {
-      Swal.fire({
-        title: "Error",
-        text: "Product unable to add to cart.",
-        icon: 'error',
-        timer: 2000,
-      })
-      console.log(error);
-    }
-  }
+  // extract method from cart hooks
+  const { handleOnAddItemToCart } = useCartActions();
 
   console.log('Logged User Cart: ', carts);
   console.log("Guest Cart: ", guestCarts);
@@ -308,7 +259,7 @@ const MainCatalog = () => {
                     <button
                       type="button"
                       disabled={product.stock <= 0}
-                      onClick={() => alert("Product Added to Cart")}
+                      onClick={() => handleOnAddItemToCart(product.id, 1)}
                       className="inline-flex items-center gap-1.5 rounded-md bg-emerald-900 hover:bg-emerald-950 disabled:bg-border disabled:cursor-not-allowed px-3 py-2 text-[11.5px] font-semibold text-white transition-colors cursor-pointer"
                     >
                       <LuPlus className="w-3.5 h-3.5" />

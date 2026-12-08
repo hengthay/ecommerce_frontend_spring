@@ -7,9 +7,9 @@ import ProductNotFound from "../components/products/ProductNotFound";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAllProducts, selectAllProducts, selectProductStatus } from "../components/feature/products/productSlice";
 import type { AppDispatch } from "../app/store";
-import Swal from "sweetalert2";
-import { addGuestCartItem, addItemToCart, clearItemFromCart, removeItemFromCart, resetCartStatus, selectGuestCarts, selectMyCarts, updateItemOnCart } from "../components/feature/carts/cartSlice";
-import { getCurrentUser, selectAuthStatus, selectCurrentUser, selectUserToken } from "../components/feature/auth/authSlice";
+import { selectGuestCarts, selectMyCarts } from "../components/feature/carts/cartSlice";
+import { getCurrentUser, selectAuthStatus } from "../components/feature/auth/authSlice";
+import useCartActions from "../components/hooks/useCartAction";
 
 const Product = () => {
 
@@ -20,10 +20,6 @@ const Product = () => {
   const products = useSelector(selectAllProducts);
   const productStatus = useSelector(selectProductStatus);
   const dispatch = useDispatch<AppDispatch>();
-  // authenticate user
-  const currentUser = useSelector(selectCurrentUser);
-  const userToken = useSelector(selectUserToken);
-  const isAuthenticated = Boolean(currentUser?.id && userToken);
   const userStatus = useSelector(selectAuthStatus);
 
   // get cart
@@ -42,9 +38,6 @@ const Product = () => {
     if(userStatus === "idle") fetchCurrentUser();
   }, [userStatus])
 
-  console.log(currentUser);
-  console.log(isAuthenticated);
-  
   useEffect(() => {
     const handleResize = () => {
       setIsSmallScreen(window.innerWidth < 768);
@@ -71,8 +64,6 @@ const Product = () => {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    if (!query) return products;
-
     return products.filter((product) => {
       const matchesCategory =
         selectedCategory === 'All pieces' ||
@@ -87,127 +78,11 @@ const Product = () => {
     });
   }, [products, selectedCategory, searchQuery]);
 
-  const handleOnAddItemToCart = async (productId: number, quantity: number) => {
-    try {
-
-      if (isAuthenticated) {
-        await dispatch(addItemToCart({ productId, quantity })).unwrap();
-
-        dispatch(resetCartStatus());
-      } else {
-        const product = products.find((p) => p.id === productId);
-
-        if (!product) {
-          Swal.fire({
-            title: "Failed",
-            text: "Product failed to add to cart",
-            icon: 'error',
-            timer: 1500,
-          })
-        }
-
-        dispatch(addGuestCartItem({
-          id: `guest-${product?.id}-${Date.now()}`,
-          cartId: "guest-cart",
-          product: {
-            id: Number(product?.id),
-            title: String(product?.title),
-            price: Number(product?.price),
-            imageUrl: String(product?.imageUrl),
-          },
-          quantity,
-          totalPrice: Number(product?.price) * quantity,
-        }))
-      }
-
-      Swal.fire({
-        title: "Successfully",
-        text: "Product added to cart",
-        icon: 'success',
-        timer: 2000,
-      })
-    } catch (error) {
-      Swal.fire({
-        title: "Error",
-        text: "Product unable to add to cart.",
-        icon: 'error',
-        timer: 2000,
-      })
-      console.log(error);
-    }
-  }
+  // extract method from cart hooks
+  const { handleOnAddItemToCart } = useCartActions();
 
   console.log('Logged User Cart: ', carts);
   console.log("Guest Cart: ", guestCarts);
-
-  // const handleOnUpdateItemOnCart = async (productId: number, cartId: string,  quantity: number) => {
-  //   try {
-  //     await dispatch(updateItemOnCart({ productId, cartId, quantity })).unwrap();
-
-  //     dispatch(resetCartStatus());
-
-  //     Swal.fire({
-  //       title: "Successfully",
-  //       text: "Product quantity updated",
-  //       icon: 'success',
-  //       timer: 2000,
-  //     })
-  //   } catch (error) {
-  //     Swal.fire({
-  //       title: "Error",
-  //       text: "Product unable to update quantity.",
-  //       icon: 'error',
-  //       timer: 2000,
-  //     })
-  //     console.log(error);
-  //   }
-  // }
-
-  // const handleOnRemoveItemFromCart = async (productId: number, cartId: string) => {
-  //   try {
-  //     await dispatch(removeItemFromCart({ productId, cartId })).unwrap();
-
-  //     dispatch(resetCartStatus());
-
-  //     Swal.fire({
-  //       title: "Successfully",
-  //       text: "Product removed from cart",
-  //       icon: 'success',
-  //       timer: 2000,
-  //     })
-  //   } catch (error) {
-  //     Swal.fire({
-  //       title: "Error",
-  //       text: "Product unable to remove.",
-  //       icon: 'error',
-  //       timer: 2000,
-  //     })
-  //     console.log(error);
-  //   }
-  // }
-
-  // const handleOnClearItemFromCart = async (cartId: string) => {
-  //   try {
-  //     await dispatch(clearItemFromCart({ cartId })).unwrap();
-
-  //     dispatch(resetCartStatus());
-
-  //     Swal.fire({
-  //       title: "Successfully",
-  //       text: "Product removed from cart",
-  //       icon: 'success',
-  //       timer: 2000,
-  //     })
-  //   } catch (error) {
-  //     Swal.fire({
-  //       title: "Error",
-  //       text: "Product unable to clear.",
-  //       icon: 'error',
-  //       timer: 2000,
-  //     })
-  //     console.log(error);
-  //   }
-  // }
 
   return (
     <section id="full-catalog" className="w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-14 pt-6 pb-16 space-y-14">
