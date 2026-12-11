@@ -1,8 +1,7 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { AddItemToCartInput, Cart, CartItem, ClearItemFromCart, GuestCartItem, RemoveItemOnCartInput, SyncGuestCartInput, UpdateItemOnCartInput } from "../../interfaceContext/Cart";
 import type { Status } from "../../interfaceContext/Status";
-import axios, { AxiosError } from "axios";
-import type { ApiErrorResponse } from "../../interfaceContext/ApiErrorReponse";
+import { extractErrorMessage } from "../../interfaceContext/ApiErrorReponse";
 import { axiosConfig } from "../../AxiosConfig";
 import { clearGuestCart, getGuestCart, saveGuestCart } from "../../interfaceContext/GuestCartStorage";
 
@@ -25,17 +24,6 @@ interface CartState {
   cartLocalStorageStatus: Status,
   cartLocalStorageError: null | string
 }
-
-const extractErrorMessage = (error: unknown, fallback: string): string => {
-  if (axios.isAxiosError<ApiErrorResponse>(error)) {
-    const axiosErr = error as AxiosError<ApiErrorResponse>;
-    return axiosErr.response?.data?.message || axiosErr.message || fallback;
-  }
-  if (error instanceof Error) {
-    return error.message;
-  }
-  return fallback;
-};
 
 export const fetchAllCarts = createAsyncThunk<
   Cart[], 

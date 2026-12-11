@@ -1,14 +1,12 @@
-import type { AxiosError } from "axios";
 import type {
   CreateProductInput,
   Product,
   UpdateProductArg,
 } from "../../interfaceContext/Product";
-import axios from "axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { axiosConfig } from "../../AxiosConfig";
 import type { Status } from "../../interfaceContext/Status";
-import type { ApiErrorResponse } from "../../interfaceContext/ApiErrorReponse";
+import { extractErrorMessage } from "../../interfaceContext/ApiErrorReponse";
 
 interface ProductState {
   productsData: Product[];
@@ -23,17 +21,6 @@ interface ProductState {
   statusDetail: Status | null;
   errorDetail: string | null;
 }
-
-const extractErrorMessage = (error: unknown, fallback: string): string => {
-  if (axios.isAxiosError<ApiErrorResponse>(error)) {
-    const axiosErr = error as AxiosError<ApiErrorResponse>;
-    return axiosErr.response?.data?.message || axiosErr.message || fallback;
-  }
-  if (error instanceof Error) {
-    return error.message;
-  }
-  return fallback;
-};
 
 // 1st arg is return data, 2nd arg is argument that pass to function, 3rd arg is the error message or reject value.
 export const fetchAllProducts = createAsyncThunk<

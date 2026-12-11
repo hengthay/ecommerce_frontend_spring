@@ -2,7 +2,7 @@ import React from 'react';
 import { LuMinus, LuPlus, LuTrash2 } from 'react-icons/lu';
 import type { CartItem } from '../interfaceContext/Cart';
 
-interface CartCardProps {
+export interface CartCardProps {
   item: CartItem;
   onUpdateQty: (productId: number, cartId: string, newQty: number) => void;
   onRemoveItem: (productId: number, cartId: string) => void;

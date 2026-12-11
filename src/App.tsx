@@ -5,6 +5,7 @@ import Login from './page/Login';
 import Register from './page/Register';
 import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './components/layout/MainLayout';
+import Checkout from './page/Checkout';
 
 const App = () => {
   return (
@@ -12,14 +13,16 @@ const App = () => {
       <Route element={<MainLayout />}>
         <Route path="/" element={<MainCatalog />}/>
         <Route path="/products" element={<Product />}/>
+      
+        <Route element={<ProtectedRoute />}>
+          <Route path="/check-token" element={<Product />}/>
+          <Route path="/checkout" element={<Checkout />}/>
+        </Route>
+        
       </Route>
 
       <Route path="/login" element={<Login />}/>
       <Route path="/register" element={<Register />}/>
-
-      <Route element={<ProtectedRoute />}>
-        <Route path="/check-token" element={<Product />}/>
-      </Route>
     </Routes>
   )
 }

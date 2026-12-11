@@ -2,7 +2,7 @@ import React from 'react';
 import { LuX, LuShoppingBag, LuTrash2 } from 'react-icons/lu';
 import { Link, useNavigate } from 'react-router';
 import type { CartItem } from './interfaceContext/Cart';
-import CartCard from './carts/cartCard';
+import CartCard from './carts/CartCard';
 import Swal from 'sweetalert2';
 
 interface CartProps {

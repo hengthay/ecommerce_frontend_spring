@@ -85,7 +85,7 @@ const Product = () => {
   console.log("Guest Cart: ", guestCarts);
 
   return (
-    <section id="full-catalog" className="w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-14 pt-6 pb-16 space-y-14">
+    <section id="full-catalog" className="w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-14 md:pt-6 pt-14 pb-16 space-y-14">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <h2 className="font-serif text-2xl font-bold tracking-tight text-heading">

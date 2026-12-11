@@ -1,8 +1,7 @@
-import axios, { AxiosError } from "axios";
 import { axiosConfig } from "../../AxiosConfig";
 import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Status } from "../../interfaceContext/Status";
-import type { ApiErrorResponse } from "../../interfaceContext/ApiErrorReponse";
+import { extractErrorMessage } from "../../interfaceContext/ApiErrorReponse";
 import type { AuthResponse, LoginCredentials, RegisterCredentials, User } from "../../interfaceContext/Auth";
 
 // Type of AuthState
@@ -21,18 +20,6 @@ const getStoredUserData = (): AuthResponse | null => {
   } catch {
     return null;
   }
-};
-
-// Get message from Axios
-const extractErrorMessage = (error: unknown, fallback: string): string => {
-  if (axios.isAxiosError<ApiErrorResponse>(error)) {
-    const axiosErr = error as AxiosError<ApiErrorResponse>;
-    return axiosErr.response?.data?.message || axiosErr.message || fallback;
-  }
-  if (error instanceof Error) {
-    return error.message;
-  }
-  return fallback;
 };
 
 const initialState : AuthState = {

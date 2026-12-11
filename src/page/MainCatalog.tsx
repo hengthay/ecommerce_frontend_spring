@@ -130,7 +130,7 @@ const MainCatalog = () => {
 
   return (
     <div className="bg-canvas text-heading">
-      <div className="w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-14 pt-6 pb-16 space-y-14">
+      <div className="w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-14 md:pt-6 pt-14 pb-16 space-y-14">
 
         <section className="relative rounded-2xl overflow-hidden border border-border-soft bg-[#262924] min-h-80 sm:min-h-96 flex items-center">
           <img
