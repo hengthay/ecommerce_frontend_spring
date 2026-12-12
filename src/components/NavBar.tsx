@@ -45,7 +45,7 @@ const NavBar: React.FC<NavBarProps> = ({
               New Arrivals
             </a>
 
-            <Link to="/orders" className="hover:text-heading transition-colors">
+            <Link to="/order-history" className="hover:text-heading transition-colors">
               Track Order
             </Link>
           </nav>

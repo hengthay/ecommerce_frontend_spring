@@ -6,6 +6,7 @@ import Register from './page/Register';
 import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './components/layout/MainLayout';
 import Checkout from './page/Checkout';
+import OrderHistory from './page/OrderHistory';
 
 const App = () => {
   return (
@@ -15,8 +16,8 @@ const App = () => {
         <Route path="/products" element={<Product />}/>
       
         <Route element={<ProtectedRoute />}>
-          <Route path="/check-token" element={<Product />}/>
           <Route path="/checkout" element={<Checkout />}/>
+          <Route path="/order-history" element={<OrderHistory />}/>
         </Route>
         
       </Route>
