@@ -7,6 +7,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import MainLayout from './components/layout/MainLayout';
 import Checkout from './page/Checkout';
 import OrderHistory from './page/OrderHistory';
+import UserProfile from './page/UserProfile';
+import CreateProfile from './components/profiles/CreateProfile';
 
 const App = () => {
   return (
@@ -18,6 +20,8 @@ const App = () => {
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<Checkout />}/>
           <Route path="/order-history" element={<OrderHistory />}/>
+          <Route path="/profiles" element={<UserProfile />}/>
+          <Route path="/profiles/create" element={<CreateProfile />}/>
         </Route>
         
       </Route>

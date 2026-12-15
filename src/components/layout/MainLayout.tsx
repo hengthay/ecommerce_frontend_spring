@@ -56,6 +56,7 @@ const MainLayout = () => {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           cartCount={cartCountQuantity}
+          isAuthenticated={isAuthenticated}
         />
 
         <main className="flex-1 min-h-screen overflow-y-auto pt-20 px-2">

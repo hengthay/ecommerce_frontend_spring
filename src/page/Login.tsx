@@ -5,6 +5,10 @@ import { Link, useNavigate } from 'react-router';
 import { getCurrentUser, loginUser, selectCurrentUser, selectUserToken } from '../components/feature/auth/authSlice';
 import Swal from 'sweetalert2';
 import type { AppDispatch } from '../app/store';
+import { resetProfileStatus } from '../components/feature/profiles/profileSlice';
+import { resetCartStatus } from '../components/feature/carts/cartSlice';
+import { resetOrderStatus } from '../components/feature/orders/orderSlice';
+import { resetProductStatus } from '../components/feature/products/productSlice';
 
 interface LoginFormData {
   email: string;
@@ -59,6 +63,11 @@ const Login: React.FC = () => {
       await dispatch(loginUser(formData)).unwrap();
       await dispatch(getCurrentUser()); // populate current user after login
       
+      dispatch(resetProfileStatus())
+      dispatch(resetCartStatus())
+      dispatch(resetOrderStatus())
+      dispatch(resetProductStatus())
+
       Swal.fire({
         title: "Successfully",
         text: "Your login is successfully!",

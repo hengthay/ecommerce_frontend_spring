@@ -33,3 +33,13 @@ export const formatDateLabel = (iso: string) => {
     year: 'numeric',
   });
 };
+
+export const formatReadableDate = (isoString: string) => {
+  const parsed = new Date(isoString);
+  if (Number.isNaN(parsed.getTime())) return isoString;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+};

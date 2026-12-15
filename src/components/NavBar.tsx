@@ -65,7 +65,7 @@ const NavBar: React.FC<NavBarProps> = ({
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
 
             <Link
-              to={isAuthenticated ? '/profile' : '/login'}
+              to={isAuthenticated ? '/profiles' : '/login'}
               aria-label={isAuthenticated ? 'Account profile' : 'Sign in'}
               className="p-2 rounded-lg text-heading hover:bg-canvas transition-colors"
             >
