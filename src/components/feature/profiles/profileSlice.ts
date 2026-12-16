@@ -3,6 +3,7 @@ import type { CreateUserProfileInput, UpdateUserProfileArg, UserProfile } from "
 import type { Status } from "../../interfaceContext/Status";
 import { extractErrorMessage } from "../../interfaceContext/ApiErrorReponse";
 import { axiosConfig } from "../../AxiosConfig";
+import { forceLogout } from "../auth/authSlice";
 
 interface ProfileState {
   profiles: UserProfile[],
@@ -298,6 +299,11 @@ const profileSlice = createSlice({
       .addCase(reactivateProfile.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload ?? "Unable to reactivate profile!";
+      })
+      .addCase(forceLogout, (state) => {
+        state.myProfile = null;
+        state.myStatus = 'idle';
+        state.myError = null;
       });
   }
 })

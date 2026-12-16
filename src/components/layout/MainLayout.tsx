@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import SideBar from '../SideBar';
 import NavBar from '../NavBar';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigate } from 'react-router';
 import Footer from '../Footer';
 import type { LayoutContext } from '../interfaceContext/LayoutContext';
 import useSyncGuestCart from '../hooks/useSyncGuestCart';
@@ -14,9 +14,13 @@ import {
 } from '../feature/carts/cartSlice';
 import type { AppDispatch } from '../../app/store';
 import useCartActions from '../hooks/useCartAction';
+import { forceLogout } from '../feature/auth/authSlice';
+import Swal from 'sweetalert2';
+import { resetProfileStatus } from '../feature/profiles/profileSlice';
 
 const MainLayout = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -46,6 +50,33 @@ const MainLayout = () => {
     setIsCartOpen((prev) => !prev);
   };
 
+  const handleLogout = async () => {
+    const result = await Swal.fire({
+      title: 'Log out?',
+      text: 'Are you sure you want to sign out of your account?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Yes, log out',
+      cancelButtonText: 'Cancel',
+      confirmButtonColor: '#1f4e3d',
+    });
+
+    if (!result.isConfirmed) return;
+
+    dispatch(forceLogout());
+    dispatch(resetProfileStatus())
+
+    await Swal.fire({
+      title: 'Logged out',
+      text: 'You have been signed out successfully.',
+      icon: 'success',
+      timer: 1500,
+      showConfirmButton: false,
+    });
+
+    navigate('/login', { replace: true });
+  };
+
   useSyncGuestCart();
 
   return (
@@ -57,6 +88,7 @@ const MainLayout = () => {
           onSearchChange={setSearchQuery}
           cartCount={cartCountQuantity}
           isAuthenticated={isAuthenticated}
+          onLogout={handleLogout}
         />
 
         <main className="flex-1 min-h-screen overflow-y-auto pt-20 px-2">
