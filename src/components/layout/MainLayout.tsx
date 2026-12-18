@@ -14,13 +14,16 @@ import {
 } from '../feature/carts/cartSlice';
 import type { AppDispatch } from '../../app/store';
 import useCartActions from '../hooks/useCartAction';
-import { forceLogout } from '../feature/auth/authSlice';
+import { forceLogout, selectCurrentUser } from '../feature/auth/authSlice';
 import Swal from 'sweetalert2';
 import { resetProfileStatus } from '../feature/profiles/profileSlice';
 
 const MainLayout = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+  const currentUser = useSelector(selectCurrentUser);
+  const adminRole = currentUser?.role === "ADMIN";
+
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -89,6 +92,7 @@ const MainLayout = () => {
           cartCount={cartCountQuantity}
           isAuthenticated={isAuthenticated}
           onLogout={handleLogout}
+          isAdmin={adminRole}
         />
 
         <main className="flex-1 min-h-screen overflow-y-auto pt-20 px-2">

@@ -43,3 +43,5 @@ export const formatReadableDate = (isoString: string) => {
     year: 'numeric',
   });
 };
+export const formatMonthShort = (year: number, month: number) =>
+  new Date(year, month - 1, 1).toLocaleString("en-US", { month: "short" });

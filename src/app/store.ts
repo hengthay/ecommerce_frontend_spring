@@ -5,6 +5,7 @@ import cartReducer from "../components/feature/carts/cartSlice"
 import addressReducer from "../components/feature/addresses/addressSlice"
 import orderReducer from "../components/feature/orders/orderSlice"
 import profileReducer from "../components/feature/profiles/profileSlice"
+import dashboardReducer from "../components/feature/dashboards/dashboardSlice"
 
 const store = configureStore({
   reducer: {
@@ -13,7 +14,8 @@ const store = configureStore({
     carts: cartReducer,
     addresses: addressReducer,
     orders: orderReducer,
-    profiles: profileReducer
+    profiles: profileReducer,
+    dashboards: dashboardReducer
   }
 })
 

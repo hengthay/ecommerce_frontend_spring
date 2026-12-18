@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router';
-import { LuLeaf, LuSearch, LuUser, LuShoppingBag, LuLogOut } from 'react-icons/lu';
+import { LuLeaf, LuSearch, LuUser, LuShoppingBag, LuLogOut, LuLayoutDashboard } from 'react-icons/lu';
 import { CiShop } from 'react-icons/ci';
 import { MdOutlineLocalShipping } from 'react-icons/md';
 
@@ -12,6 +12,7 @@ interface NavBarProps {
   handleOpenCart: () => void;
   isAuthenticated?: boolean;
   onLogout: () => void;
+  isAdmin: boolean;
 }
 
 const NavBar: React.FC<NavBarProps> = ({
@@ -21,6 +22,7 @@ const NavBar: React.FC<NavBarProps> = ({
   handleOpenCart,
   isAuthenticated = false,
   onLogout,
+  isAdmin
 }) => {
 
   console.log("Cart Quantity: ", cartCount);
@@ -100,10 +102,21 @@ const NavBar: React.FC<NavBarProps> = ({
                   title="Log out"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-border-soft px-2.5 py-1.5 text-[12.5px] font-medium text-body hover:border-red-200 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
                 >
-                  <LuLogOut className="w-3.5 h-3.5 stroke-[1.9]" />
-                  <span className="hidden sm:inline">Logout</span>
+                  <LuLogOut title="Logout User" className="w-3.5 h-3.5 stroke-[1.9]" />
                 </button>
               )}
+              
+              {/* admin portal to dashboard */}
+              {
+                isAdmin && (
+                  <Link
+                    to={"/admin/dashboard"}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-soft bg-surface px-2.5 py-1.5 text-[12.5px] font-medium text-heading hover:bg-canvas transition-colors cursor-pointer"
+                    >
+                    <LuLayoutDashboard title="Admin Dashboard" className="w-3.5 h-3.5 text-primary" />
+                  </Link>
+                )
+              }
             </div>
           </div>
 
