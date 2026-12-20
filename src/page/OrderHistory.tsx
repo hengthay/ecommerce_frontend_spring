@@ -33,7 +33,7 @@ import OrderHistoryTableCard from '../components/orders/OrderHistoryTableCard';
 
 export const getPaymentLabel = (status: string): 'PAID' | 'UNPAID' => {
   const normalized = status.toUpperCase();
-  if (normalized === 'PENDING' || normalized === 'CANCELLED') {
+  if (normalized === 'UNPAID' || normalized === 'CANCELLED') {
     return 'UNPAID';
   }
   return 'PAID';
@@ -249,12 +249,12 @@ const OrderHistory: React.FC = () => {
                 </span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold tracking-wide uppercase ${
-                    getPaymentLabel(activeOrder.status) === 'PAID'
+                    getPaymentLabel(activeOrder.paymentStatus) === 'PAID'
                       ? 'bg-[#e3ece6] text-[#1f4e3d]'
                       : 'bg-[#f4ece3] text-[#9a6b3b]'
                   }`}
                 >
-                  {getPaymentLabel(activeOrder.status)}
+                  {getPaymentLabel(activeOrder.paymentStatus)}
                 </span>
               </div>
 
@@ -423,7 +423,7 @@ const OrderHistory: React.FC = () => {
                 <tbody className="divide-y divide-divider text-[13px]">
                   {filteredOrders.map((order) => {
                     const isSelected = order.id === activeOrder?.id;
-                    const paymentLabel = getPaymentLabel(order.status);
+                    const paymentLabel = getPaymentLabel(order.paymentStatus);
 
                     return (
                       <OrderHistoryTableCard

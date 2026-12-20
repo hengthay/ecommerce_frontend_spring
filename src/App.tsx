@@ -11,20 +11,41 @@ import UserProfile from './page/UserProfile';
 import CreateProfile from './components/profiles/CreateProfile';
 import AdminLayout from './components/layout/AdminLayout';
 import AdminDashboard from './page/AdminDashboard';
+import CheckoutSuccess from './page/CheckoutSuccess';
+import CheckoutCancel from './page/CheckoutCancel';
+import useSyncGuestCart from './components/hooks/useSyncGuestCart';
+import { useDispatch, useSelector } from 'react-redux';
+import type { AppDispatch } from './app/store';
+import { getCurrentUser, selectCurrentUser, selectUserToken } from './components/feature/auth/authSlice';
+import { useEffect } from 'react';
 
 const App = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const token = useSelector(selectUserToken);
+  const currentUser = useSelector(selectCurrentUser);
+
+  useEffect(() => {
+    if (token && !currentUser) {
+      dispatch(getCurrentUser());
+    }
+  }, [token, currentUser, dispatch]);
+
+  useSyncGuestCart();
+
   return (
     <Routes>
       {/* Regular user */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<MainCatalog />}/>
         <Route path="/products" element={<Product />}/>
-      
+
         <Route element={<ProtectedRoute />}>
           <Route path="/checkout" element={<Checkout />}/>
           <Route path="/order-history" element={<OrderHistory />}/>
           <Route path="/profiles" element={<UserProfile />}/>
           <Route path="/profiles/create" element={<CreateProfile />}/>
+          <Route path="/checkout-success" element={<CheckoutSuccess />} />
+          <Route path="/checkout-cancel" element={<CheckoutCancel />} />
         </Route>
       </Route>
 

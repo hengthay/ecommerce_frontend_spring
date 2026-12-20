@@ -5,6 +5,12 @@ export type OrderStatus =
   | 'SHIPPED'
   | 'DELIVERED'
   | 'CANCELLED';
+export type PaymentStatus =
+  | 'UNPAID'
+  | 'PAID'
+  | 'FAILED'
+  | 'CANCELLED'
+  | 'REFUND';
 
 export interface OrderAddressDto {
   street: string;
@@ -35,6 +41,7 @@ export interface OrderResponse {
   totalAmount: number;
   items: OrderItemDto[];
   addressDto: OrderAddressDto;
+  paymentStatus: PaymentStatus
 }
 
 export interface OrderMilestone {

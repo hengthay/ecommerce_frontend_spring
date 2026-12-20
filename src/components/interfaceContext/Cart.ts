@@ -41,9 +41,7 @@ export interface ClearItemFromCart {
   cartId: string
 }
 
-export interface SyncGuestCartInput {
-  items: AddItemToCartInput[];
-}
+export type SyncGuestCartInput = AddItemToCartInput[];
 
 export interface GuestCartItem {
   id: string,

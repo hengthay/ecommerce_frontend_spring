@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   LuArrowLeft,
@@ -39,7 +39,6 @@ const SHIPPING_FEE = 15;
 
 const Checkout: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const navigate = useNavigate();
 
   // address
   const [addressForm, setAddressForm] = useState<CreateAddressInput>({
@@ -213,7 +212,7 @@ const Checkout: React.FC = () => {
   const handlePlaceOrder = async () => {
     if (items.length === 0) return;
 
-    if (!selectedAddress) {
+    if (!selectedAddress || selectedAddressId == null) {
       Swal.fire({
         title: 'Select delivery address',
         text: 'Please choose or add an address before confirming your order.',
@@ -225,7 +224,7 @@ const Checkout: React.FC = () => {
     try {
       setIsSubmittingOrder(true);
 
-      await dispatch(checkoutOrder({
+      const response = await dispatch(checkoutOrder({
         cartId: activeCart?.id,
         addressId: selectedAddressId
       })).unwrap();
@@ -233,23 +232,17 @@ const Checkout: React.FC = () => {
       dispatch(resetCartStatus());
       dispatch(resetProductStatus());
 
-      await Swal.fire({
-        title: 'Order placed!',
-        text: `Delivering to ${selectedAddress.street}, ${selectedAddress.city}, ${selectedAddress.country}.`,
-        icon: 'success',
-        confirmButtonColor: '#1f4e3d',
-        timer: 1000
-      });
+      if(!response?.checkoutUrl) {
+        throw new Error('Missing Stripe checkout URL');
+      }
 
-      const timeOut = setTimeout(() => {
-        navigate('/');
-      }, 1000);
+      console.log("Checkout was successfully with orderId: ", response?.orderId);
 
-      return () => clearTimeout(timeOut);
+      window.location.assign(response.checkoutUrl);
     } catch (error) {
       Swal.fire({
         title: 'Order failed',
-        text: 'Unable to place your order right now. Please try again.',
+        text: 'Unable to start Stripe checkout right now. Please try again.',
         icon: 'error',
       });
       console.error(error);

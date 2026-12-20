@@ -24,12 +24,10 @@ const useSyncGuestCart = () => {
     }
 
     // extract the data from localStorage
-    const payload = {
-      items: guestCarts.map((item) => ({
-        productId: item.product.id,
-        quantity: item.quantity,
-      })),
-    };
+    const payload = guestCarts.map((item) => ({
+      productId: Number(item.product.id),
+      quantity: Number(item.quantity),
+    }));
 
     // add items to sync
     const runSync = async () => {
