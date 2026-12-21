@@ -6,12 +6,14 @@ import addressReducer from "../components/feature/addresses/addressSlice"
 import orderReducer from "../components/feature/orders/orderSlice"
 import profileReducer from "../components/feature/profiles/profileSlice"
 import dashboardReducer from "../components/feature/dashboards/dashboardSlice"
+import categoryReducer from "../components/feature/categories/categorySlice"
 
 const store = configureStore({
   reducer: {
     auth: authReducer,
     products: productReducer,
     carts: cartReducer,
+    categories: categoryReducer,
     addresses: addressReducer,
     orders: orderReducer,
     profiles: profileReducer,

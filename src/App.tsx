@@ -18,6 +18,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch } from './app/store';
 import { getCurrentUser, selectCurrentUser, selectUserToken } from './components/feature/auth/authSlice';
 import { useEffect } from 'react';
+import Category from './admin/Category';
+import CreateCategory from './components/admin/category/CreateCategory';
+import UpdateCategory from './components/admin/category/UpdateCategory';
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -53,6 +56,9 @@ const App = () => {
       <Route element={<AdminLayout />}>
         <Route element={<ProtectedRoute />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />}/>
+          <Route path="/admin/categories" element={<Category />}/>
+          <Route path="/admin/categories/create" element={<CreateCategory />}/>
+          <Route path="/admin/categories/edit/:id" element={<UpdateCategory />}/>
         </Route>
       </Route>
       <Route path="/login" element={<Login />}/>

@@ -31,7 +31,7 @@ const AdminLayout = () => {
           activeTitle={activeTitle}
         />
 
-        <main className="flex-1 overflow-y-auto p-6 md:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 max-w-8xl w-full mx-auto">
           <Outlet />
         </main>
       </div>
