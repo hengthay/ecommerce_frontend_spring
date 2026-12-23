@@ -6,6 +6,7 @@ export interface Product {
   imageUrl: string;
   description: string;
   categoryDto: CategoryDto;
+  active: boolean;
 }
 
 interface CategoryDto {
@@ -14,6 +15,17 @@ interface CategoryDto {
   type: string;
 }
 
+export interface PageResponse<T> {
+  content: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  first: boolean;
+  last: boolean;
+}
+
+export type ProductPagination = PageResponse<Product>;
 
 export interface CreateProductInput {
   title: string,
@@ -21,12 +33,13 @@ export interface CreateProductInput {
   stock: number,
   imageUrl: string,
   description: string,
-  categoryId: bigint
+  categoryId: number,
+  active: boolean
 }
 
 export type UpdateProductInput = Partial<CreateProductInput>;
 
 export interface UpdateProductArg {
   id: number | string;
-  payload: UpdateProductInput
+  payload: UpdateProductInput | FormData
 }

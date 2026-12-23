@@ -67,7 +67,7 @@ const MainCatalog = () => {
   }
 
   useEffect(() => {
-    if(userStatus === "idle") fetchCurrentUser();
+    if (userStatus === "idle") fetchCurrentUser();
   }, [userStatus])
 
   console.log(currentUser);
@@ -209,7 +209,7 @@ const MainCatalog = () => {
             </a>
           </div>
 
-          {loading ? (
+          {productStatus === "loading" && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[1, 2, 3].map((n) => (
                 <div
@@ -218,58 +218,59 @@ const MainCatalog = () => {
                 />
               ))}
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {newArrivals.map((product) => (
-                <article
-                  key={product.id}
-                  className="bg-surface rounded-xl border border-border-soft overflow-hidden flex flex-col justify-between hover:border-border transition-colors"
-                >
-                  <div>
-                    <div className="relative h-72 bg-canvas overflow-hidden">
-                      <img
-                        src={`http://localhost:8080${product.imageUrl}`}
-                        alt={product.title}
-                        className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
-                      />
-                      <span className="absolute top-3 left-3 rounded-md bg-surface/95 border border-border-soft px-2.5 py-1 text-[10.5px] font-medium text-heading">
-                        {product.stock > 0 && product.stock <= 5
-                          ? `Only ${product.stock} left`
-                          : 'New arrival'}
-                      </span>
-                    </div>
-
-                    <div className="p-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
-                        {product.categoryDto?.name ?? 'Garment'}
-                      </p>
-                      <h3 className="text-[16px] font-semibold text-heading mt-1 truncate">
-                        {product.title}
-                      </h3>
-                      <p className="text-[12px] text-body mt-1 line-clamp-2 min-h-9">
-                        {product.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-4 pb-4 pt-2 flex items-center justify-between gap-3">
-                    <span className="text-[14px] font-semibold text-heading">
-                      ${product.price.toFixed(2)}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={product.stock <= 0}
-                      onClick={() => handleOnAddItemToCart(product.id, 1)}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-emerald-900 hover:bg-emerald-950 disabled:bg-border disabled:cursor-not-allowed px-3 py-2 text-[11.5px] font-semibold text-white transition-colors cursor-pointer"
-                    >
-                      <LuPlus className="w-3.5 h-3.5" />
-                      <span>{product.stock > 0 ? 'Add to bag' : 'Sold out'}</span>
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
           )}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {newArrivals.length > 0 && newArrivals.map((product) => (
+              <article
+                key={product.id}
+                className="bg-surface rounded-xl border border-border-soft overflow-hidden flex flex-col justify-between hover:border-border transition-colors"
+              >
+                <div>
+                  <div className="relative h-72 bg-canvas overflow-hidden">
+                    <img
+                      src={`http://localhost:8080${product.imageUrl}`}
+                      alt={product.title}
+                      className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
+                    />
+                    <span className="absolute top-3 left-3 rounded-md bg-surface/95 border border-border-soft px-2.5 py-1 text-[10.5px] font-medium text-heading">
+                      {product.stock > 0 && product.stock <= 5
+                        ? `Only ${product.stock} left`
+                        : 'New arrival'}
+                    </span>
+                  </div>
+
+                  <div className="p-4">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                      {product.categoryDto?.name ?? 'Garment'}
+                    </p>
+                    <h3 className="text-[16px] font-semibold text-heading mt-1 truncate">
+                      {product.title}
+                    </h3>
+                    <p className="text-[12px] text-body mt-1 line-clamp-2 min-h-9">
+                      {product.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-4 pb-4 pt-2 flex items-center justify-between gap-3">
+                  <span className="text-[14px] font-semibold text-heading">
+                    ${product.price.toFixed(2)}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={product.stock <= 0}
+                    onClick={() => handleOnAddItemToCart(product.id, 1)}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-emerald-900 hover:bg-emerald-950 disabled:bg-border disabled:cursor-not-allowed px-3 py-2 text-[11.5px] font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <LuPlus className="w-3.5 h-3.5" />
+                    <span>{product.stock > 0 ? 'Add to bag' : 'Sold out'}</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
         </section>
 
         {/* main catalog */}

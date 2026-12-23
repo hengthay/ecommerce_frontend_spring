@@ -1,6 +1,7 @@
 import type {
   CreateProductInput,
   Product,
+  ProductPagination,
   UpdateProductArg,
 } from "../../interfaceContext/Product";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
@@ -13,9 +14,9 @@ interface ProductState {
   status: Status | null;
   error: string | null;
 
-  productPaginationData: Product[];
+  productPaginationData: ProductPagination | null;
   productPaginationStatus: Status | null;
-  productPaginationError: Status | null;
+  productPaginationError: string | null;
 
   productDetailData: Product | null;
   statusDetail: Status | null;
@@ -44,13 +45,13 @@ export const fetchAllProducts = createAsyncThunk<
 });
 
 export const fetchProducts = createAsyncThunk<
-  Product[],
+  ProductPagination,
   { page: number; size: number; sortDir: string },
   { rejectValue: string }
 >("products/fetchProducts", async ({ page, size, sortDir }, thunkAPI) => {
   try {
-    const response = await axiosConfig.get<Product[]>(
-      `/products/?page=${page}&size=${size}&sort=${sortDir}`,
+    const response = await axiosConfig.get<ProductPagination>(
+      `/products?page=${page}&size=${size}&sortDir=${sortDir}`,
     );
 
     if (!response?.data) return thunkAPI.rejectWithValue("Product not found.");
@@ -107,7 +108,7 @@ export const fetchProductById = createAsyncThunk<
 
 export const createProduct = createAsyncThunk<
   Product,
-  CreateProductInput,
+  CreateProductInput | FormData,
   { rejectValue: string }
 >("products/createProduct", async (payload, thunkAPI) => {
   try {
@@ -206,7 +207,7 @@ const initialState: ProductState = {
   status: "idle",
   error: null,
 
-  productPaginationData: [],
+  productPaginationData: null,
   productPaginationStatus: "idle",
   productPaginationError: null,
 
@@ -247,17 +248,17 @@ const productSlice = createSlice({
       })
       // Product Pagination
       .addCase(fetchProducts.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.productPaginationStatus = "loading";
+        state.productPaginationError = null;
       })
       .addCase(fetchProducts.fulfilled, (state, action) => {
-        state.status = "succeeded";
-        state.error = null;
-        state.productsData = action.payload;
+        state.productPaginationStatus = "succeeded";
+        state.productPaginationError = null;
+        state.productPaginationData = action.payload;
       })
       .addCase(fetchProducts.rejected, (state, action) => {
-        state.status = "failed";
-        state.error = action.payload || "Something went wrong!";
+        state.productPaginationStatus = "failed";
+        state.productPaginationError = action.payload || "Something went wrong!";
       })
       // Active Products
       .addCase(fetchActiveProducts.pending, (state) => {
@@ -389,9 +390,15 @@ export const selectProductStatus = (state: ProductRootState) =>
   state.products.status;
 export const selectProductError = (state: ProductRootState) =>
   state.products.error;
-export const selectProductsDetail = (state: ProductRootState) =>
+export const selectProductDetail = (state: ProductRootState) =>
   state.products.productDetailData;
 export const selectProductStatusDetail = (state: ProductRootState) =>
   state.products.statusDetail;
 export const selectProductErrorDetail = (state: ProductRootState) =>
   state.products.errorDetail;
+export const selectProductsPagination = (state: ProductRootState) =>
+  state.products.productPaginationData;
+export const selectProductPaginationStatus = (state: ProductRootState) =>
+  state.products.productPaginationStatus;
+export const selectProductPaginationError = (state: ProductRootState) =>
+  state.products.productPaginationError;

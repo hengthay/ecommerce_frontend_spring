@@ -21,6 +21,9 @@ import { useEffect } from 'react';
 import Category from './admin/Category';
 import CreateCategory from './components/admin/category/CreateCategory';
 import UpdateCategory from './components/admin/category/UpdateCategory';
+import ProductPage from './admin/ProductPage';
+import ProductCreate from './components/admin/product/ProductCreate';
+import ProductUpdate from './components/admin/product/ProductUpdate';
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -59,6 +62,10 @@ const App = () => {
           <Route path="/admin/categories" element={<Category />}/>
           <Route path="/admin/categories/create" element={<CreateCategory />}/>
           <Route path="/admin/categories/edit/:id" element={<UpdateCategory />}/>
+
+          <Route path="/admin/products" element={<ProductPage />}/>
+          <Route path="/admin/products/create" element={<ProductCreate />}/>
+          <Route path="/admin/products/edit/:id" element={<ProductUpdate />}/>
         </Route>
       </Route>
       <Route path="/login" element={<Login />}/>
