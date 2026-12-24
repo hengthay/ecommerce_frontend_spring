@@ -19,7 +19,7 @@ const ProductCard = ({ product, isSmallScreen, addItemToCart }: ProductProps) =>
             <img
               src={`http://localhost:8080${product.imageUrl}`}
               alt={product.title}
-              className="w-full h-full object-cover hover:scale-103 transition-transform duration-300"
+              className="w-full h-full object-contain hover:scale-103 transition-transform duration-300"
             />
             {product.stock > 0 && product.stock <= 5 && (
               <span className="absolute top-2.5 left-2.5 rounded-md bg-surface/95 border border-border-soft px-2 py-0.5 text-[10px] font-medium text-heading">

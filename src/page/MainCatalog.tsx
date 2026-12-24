@@ -44,7 +44,6 @@ const benefits: Benefit[] = [
 const MainCatalog = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All pieces');
   const [isSmallScreen, setIsSmallScreen] = useState<boolean>(window.innerWidth < 768);
-  const [loading, setLoading] = useState<boolean>(false);
   const { searchQuery, setSearchQuery } = useOutletContext<LayoutContext>();
 
   const products = useSelector(selectAllProducts);
@@ -86,14 +85,7 @@ const MainCatalog = () => {
   }, []);
 
   useEffect(() => {
-    try {
-      setLoading(true)
-      if (productStatus === "idle") dispatch(fetchAllProducts());
-    } catch (error) {
-      console.log(error)
-    } finally {
-      setLoading(false);
-    }
+    if (productStatus === "idle") dispatch(fetchAllProducts());
   }, [productStatus]);
 
   const categories = useMemo(() => {

@@ -53,4 +53,5 @@ export interface OrderMilestone {
 export interface UpdateOrderStatusInput {
   orderId: string,
   status: OrderStatus
+  paymentStatus?: PaymentStatus
 }

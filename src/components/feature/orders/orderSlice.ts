@@ -29,8 +29,6 @@ export const fetchAllOrders = createAsyncThunk<
 
     if(!response?.data) return thunkAPI.rejectWithValue("Orders not found!")
     
-    console.log("All Orders: ", response?.data);
-
     return response?.data;
   } catch (error) {
     const msg = extractErrorMessage(error, "Unable to fetch all orders!");
@@ -50,8 +48,6 @@ export const fetchMyOrders = createAsyncThunk<
 
     if(!response?.data) return thunkAPI.rejectWithValue("Orders not found!")
     
-    console.log("My Orders: ", response?.data);
-
     return response?.data;
   } catch (error) {
     const msg = extractErrorMessage(error, "Unable to fetch my orders!");
@@ -71,8 +67,6 @@ export const fetchOrderById = createAsyncThunk<
 
     if(!response?.data) return thunkAPI.rejectWithValue("Order not found!")
     
-    console.log("Order Detail: ", response?.data);
-
     return response?.data;
   } catch (error) {
     const msg = extractErrorMessage(error, "Unable to fetch order detail!");
@@ -85,17 +79,16 @@ export const updateOrderStatus = createAsyncThunk<
   OrderResponse,
   UpdateOrderStatusInput,
   { rejectValue: string }
->('orders/updateOrderStatus', async ({ orderId, status }, thunkAPI) => {
+>('orders/updateOrderStatus', async ({ orderId, status, paymentStatus }, thunkAPI) => {
   try {
     
     const response = await axiosConfig.patch<OrderResponse>(`/orders/${orderId}`, {
-      status: status
+      status: status,
+      paymentStatus: paymentStatus
     });
 
     if(!response?.data) return thunkAPI.rejectWithValue("Order not found!")
     
-    console.log("Order Status Updated: ", response?.data);
-
     return response?.data;
   } catch (error) {
     const msg = extractErrorMessage(error, "Unable to update order status!");
