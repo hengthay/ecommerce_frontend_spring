@@ -26,6 +26,8 @@ import ProductCreate from './components/admin/product/ProductCreate';
 import ProductUpdate from './components/admin/product/ProductUpdate';
 import OrderPage from './admin/OrderPage';
 import OrderUpdate from './components/admin/order/OrderUpdate';
+import CartPage from './admin/CartPage';
+import CartDetail from './components/admin/cart/CartDetail';
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -70,6 +72,8 @@ const App = () => {
           <Route path="/admin/products/edit/:id" element={<ProductUpdate />}/>
           <Route path="/admin/orders" element={<OrderPage />}/>
           <Route path="/admin/orders/edit/:id" element={<OrderUpdate />}/>
+          <Route path="/admin/carts" element={<CartPage />}/>
+          <Route path="/admin/carts/:id" element={<CartDetail />}/>
         </Route>
       </Route>
       <Route path="/login" element={<Login />}/>

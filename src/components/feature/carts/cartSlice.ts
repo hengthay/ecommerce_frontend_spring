@@ -196,27 +196,45 @@ export const clearItemFromCart = createAsyncThunk<
 )
 
 export const deactivateCart = createAsyncThunk<
-  string, 
-  ClearItemFromCart, 
-  { rejectValue: string }>(
-  'carts/deactivateCart', async ({ cartId }, thunkAPI) => {
+  string,
+  string,
+  { rejectValue: string }
+>(
+  'carts/deactivateCart',
+  async (cartId, thunkAPI) => {
     try {
-      const response = await axiosConfig.delete(`/carts/${cartId}`);
+      await axiosConfig.delete(`/carts/${cartId}`);
 
-      if(response?.status === 200 || response?.status === 204) {
-        return "Cart deleted successfully."
-      }
+      return cartId;
 
-      if(response?.data) return "Cart deleted successfully."
-
-      return thunkAPI.rejectWithValue("Failed to delete cart.")
     } catch (error) {
-      const msg = extractErrorMessage(error, "Failed to delete cart!");
-      console.log("Error to delete cart: " + msg);
+      const msg = extractErrorMessage(error, "Failed to deactivate cart!");
       return thunkAPI.rejectWithValue(msg);
     }
   }
-)
+);
+
+export const reactivateCart = createAsyncThunk<
+  Cart,
+  string,
+  { rejectValue: string }
+>(
+  'carts/reactivateCart',
+  async (cartId, thunkAPI) => {
+    try {
+      const response = await axiosConfig.patch(`/carts/${cartId}/reactivate`);
+
+      if (!response?.data) {
+        return thunkAPI.rejectWithValue('Cart not found.');
+      }
+
+      return response?.data;
+    } catch (error) {
+      const msg = extractErrorMessage(error, "Failed to reactivate cart!");
+      return thunkAPI.rejectWithValue(msg);
+    }
+  }
+);
 
 const initialState : CartState = {
   // All carts
@@ -530,26 +548,43 @@ const cartSlice = createSlice({
         state.status = "succeeded";
         state.error = null;
 
-        const { cartId } = action.meta.arg;
+        const cartId = action.payload;
 
-        // Remove deactivated cart from admin cart list
-        state.cartsData = state.cartsData.filter(
-          (cart) => cart.id !== cartId
-        );
-
-        // Remove it from user's cart list
-        if (state.myCartData) {
-          state.myCartData = state.myCartData.filter(
-            (cart) => cart.id !== cartId
-          );
+        if(Array.isArray(state.cartsData)) {
+          state.cartsData.filter((cart) => cart.id !== String(cartId));
         }
 
-        // Clear cart detail if it matches
-        if (state.cartDetailData?.id === cartId) {
+        if(state.cartDetailData?.id === String(cartId)) {
           state.cartDetailData = null;
         }
       })
       .addCase(deactivateCart.rejected, (state, action) => {
+        state.status = "failed";
+        state.error = action.payload || "Something went wrong";
+      })
+      // reactivate cart
+      .addCase(reactivateCart.pending, (state) => {
+        state.status = "loading";
+        state.error = null;
+      })
+      .addCase(reactivateCart.fulfilled, (state, action) => {
+        state.status = "succeeded";
+        state.error = null;
+
+        const restoredCart = action.payload;
+
+        if(Array.isArray(state.cartsData)) {
+          const exists = state.cartsData.some((cart) => cart.id === String(restoredCart.id));
+          if(!exists) {
+            state.cartsData.push(restoredCart);
+          }
+        }
+
+        if (state.cartDetailData?.id === restoredCart.id) {
+          state.cartDetailData = restoredCart;
+        }
+      })
+      .addCase(reactivateCart.rejected, (state, action) => {
         state.status = "failed";
         state.error = action.payload || "Something went wrong";
       })
