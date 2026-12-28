@@ -28,6 +28,8 @@ import OrderPage from './admin/OrderPage';
 import OrderUpdate from './components/admin/order/OrderUpdate';
 import CartPage from './admin/CartPage';
 import CartDetail from './components/admin/cart/CartDetail';
+import UserPage from './admin/UserPage';
+import UpdateUserRole from './components/admin/user/UpdateUserRole';
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -63,6 +65,7 @@ const App = () => {
       <Route element={<AdminLayout />}>
         <Route element={<ProtectedRoute />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />}/>
+          
           <Route path="/admin/categories" element={<Category />}/>
           <Route path="/admin/categories/create" element={<CreateCategory />}/>
           <Route path="/admin/categories/edit/:id" element={<UpdateCategory />}/>
@@ -70,10 +73,15 @@ const App = () => {
           <Route path="/admin/products" element={<ProductPage />}/>
           <Route path="/admin/products/create" element={<ProductCreate />}/>
           <Route path="/admin/products/edit/:id" element={<ProductUpdate />}/>
+
           <Route path="/admin/orders" element={<OrderPage />}/>
           <Route path="/admin/orders/edit/:id" element={<OrderUpdate />}/>
+
           <Route path="/admin/carts" element={<CartPage />}/>
           <Route path="/admin/carts/:id" element={<CartDetail />}/>
+
+          <Route path="/admin/users" element={<UserPage />}/>
+          <Route path="/admin/users/:id/edit-role" element={<UpdateUserRole />}/>
         </Route>
       </Route>
       <Route path="/login" element={<Login />}/>

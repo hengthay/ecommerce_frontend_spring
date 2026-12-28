@@ -7,6 +7,7 @@ import orderReducer from "../components/feature/orders/orderSlice"
 import profileReducer from "../components/feature/profiles/profileSlice"
 import dashboardReducer from "../components/feature/dashboards/dashboardSlice"
 import categoryReducer from "../components/feature/categories/categorySlice"
+import userReducer from "../components/feature/users/userSlice"
 
 const store = configureStore({
   reducer: {
@@ -17,7 +18,8 @@ const store = configureStore({
     addresses: addressReducer,
     orders: orderReducer,
     profiles: profileReducer,
-    dashboards: dashboardReducer
+    dashboards: dashboardReducer,
+    users: userReducer
   }
 })
 
