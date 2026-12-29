@@ -28,7 +28,7 @@ const UserCard = ({ user, active, isBusy, role, handleOnDeactivate, handleOnReac
         {user.email}
       </td>
       <td
-        className={`whitespace-nowrap px-6 py-4 text-xs tracking-wider ${role === 'ADMIN'
+        className={`whitespace-nowrap px-6 py-4 text-xs tracking-wider ${role === 'ADMIN' || role === 'MANAGER'
           ? 'font-mono font-bold text-stone-900'
           : 'font-mono font-medium text-stone-600'
           }`}

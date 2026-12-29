@@ -32,6 +32,8 @@ import UserPage from './admin/UserPage';
 import UpdateUserRole from './components/admin/user/UpdateUserRole';
 import AddressPage from './admin/AddressPage';
 import UpdateAddress from './components/admin/address/UpdateAddress';
+import ProfilePage from './admin/ProfilePage';
+import UpdateProfile from './components/admin/profile/UpdateProfile';
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -87,6 +89,9 @@ const App = () => {
 
           <Route path="/admin/addresses" element={<AddressPage />}/>
           <Route path="/admin/addresses/:id/edit" element={<UpdateAddress />}/>
+
+          <Route path="/admin/profiles" element={<ProfilePage />}/>
+          <Route path="/admin/profiles/:id/edit" element={<UpdateProfile />}/>
         </Route>
       </Route>
       <Route path="/login" element={<Login />}/>

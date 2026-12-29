@@ -133,7 +133,7 @@ export const deactivateProfile = createAsyncThunk<
   { rejectValue: string}
 >('profiles/deactivateProfile', async (id, thunkAPI) => {
   try {
-    const response = await axiosConfig.delete<void>(`/profiles/${id}`);
+    const response = await axiosConfig.delete<void>(`/profiles/${id}/deactivate`);
 
     if(response?.status === 200 || response?.status === 204) return id;
 
@@ -151,7 +151,7 @@ export const reactivateProfile = createAsyncThunk<
   { rejectValue: string}
 >('profiles/reactivateProfile', async (id, thunkAPI) => {
   try {
-    const response = await axiosConfig.patch<void>(`/profiles/${id}`);
+    const response = await axiosConfig.patch<void>(`/profiles/${id}/reactivate`);
 
     if(response?.status === 200 || response?.status === 204) return id;
 

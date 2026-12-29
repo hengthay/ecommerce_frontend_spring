@@ -14,6 +14,10 @@ interface ProductState {
   status: Status | null;
   error: string | null;
 
+  activeProducts: Product[];
+  activeStatus: Status | null;
+  activeError: string | null;
+
   productPaginationData: ProductPagination | null;
   productPaginationStatus: Status | null;
   productPaginationError: string | null;
@@ -207,6 +211,10 @@ const initialState: ProductState = {
   status: "idle",
   error: null,
 
+  activeProducts: [],
+  activeStatus: "idle",
+  activeError: null,
+
   productPaginationData: null,
   productPaginationStatus: "idle",
   productPaginationError: null,
@@ -262,17 +270,17 @@ const productSlice = createSlice({
       })
       // Active Products
       .addCase(fetchActiveProducts.pending, (state) => {
-        state.status = "loading";
-        state.error = null;
+        state.activeStatus = "loading";
+        state.activeError = null;
       })
       .addCase(fetchActiveProducts.fulfilled, (state, action) => {
-        state.status = "succeeded";
-        state.error = null;
-        state.productsData = action.payload;
+        state.activeStatus = "succeeded";
+        state.activeError = null;
+        state.activeProducts = action.payload;
       })
       .addCase(fetchActiveProducts.rejected, (state, action) => {
-        state.status = "failed";
-        state.error = action.payload || "Something went wrong!";
+        state.activeStatus = "failed";
+        state.activeError = action.payload || "Something went wrong!";
       })
       // Product detail
       .addCase(fetchProductById.pending, (state) => {
@@ -390,6 +398,12 @@ export const selectProductStatus = (state: ProductRootState) =>
   state.products.status;
 export const selectProductError = (state: ProductRootState) =>
   state.products.error;
+export const selectActiveProducts = (state: ProductRootState) =>
+  state.products.activeProducts;
+export const selectActiveProductStatus = (state: ProductRootState) =>
+  state.products.activeStatus;
+export const selectActiveProductError = (state: ProductRootState) =>
+  state.products.activeError;
 export const selectProductDetail = (state: ProductRootState) =>
   state.products.productDetailData;
 export const selectProductStatusDetail = (state: ProductRootState) =>

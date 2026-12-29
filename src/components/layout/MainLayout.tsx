@@ -22,7 +22,7 @@ const MainLayout = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const currentUser = useSelector(selectCurrentUser);
-  const adminRole = currentUser?.role === "ADMIN";
+  const role = currentUser?.role === "ADMIN" || currentUser?.role === "MANAGER";
 
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -92,7 +92,7 @@ const MainLayout = () => {
           cartCount={cartCountQuantity}
           isAuthenticated={isAuthenticated}
           onLogout={handleLogout}
-          isAdmin={adminRole}
+          isAdmin={role}
         />
 
         <main className="flex-1 min-h-screen overflow-y-auto pt-20 px-2">

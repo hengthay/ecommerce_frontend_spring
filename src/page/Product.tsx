@@ -5,7 +5,7 @@ import type { Product } from "../components/interfaceContext/Product";
 import ProductCard from "../components/products/ProductCard";
 import ProductNotFound from "../components/products/ProductNotFound";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAllProducts, selectAllProducts, selectProductStatus } from "../components/feature/products/productSlice";
+import { fetchActiveProducts, selectActiveProducts, selectActiveProductStatus } from "../components/feature/products/productSlice";
 import type { AppDispatch } from "../app/store";
 import { selectGuestCarts, selectMyCarts } from "../components/feature/carts/cartSlice";
 import { getCurrentUser, selectAuthStatus } from "../components/feature/auth/authSlice";
@@ -17,8 +17,8 @@ const Product = () => {
   const [isSmallScreen, setIsSmallScreen] = useState<boolean>(window.innerWidth < 768);
   const { searchQuery, setSearchQuery } = useOutletContext<LayoutContext>();
 
-  const products = useSelector(selectAllProducts);
-  const productStatus = useSelector(selectProductStatus);
+  const products = useSelector(selectActiveProducts);
+  const productStatus = useSelector(selectActiveProductStatus);
   const dispatch = useDispatch<AppDispatch>();
   const userStatus = useSelector(selectAuthStatus);
 
@@ -35,7 +35,7 @@ const Product = () => {
   }
 
   useEffect(() => {
-    if(userStatus === "idle") fetchCurrentUser();
+    if (userStatus === "idle") fetchCurrentUser();
   }, [userStatus])
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const Product = () => {
   }, []);
 
   useEffect(() => {
-    if (productStatus === "idle") dispatch(fetchAllProducts());
+    if (productStatus === "idle") dispatch(fetchActiveProducts());
   }, [productStatus]);
 
   const categories = useMemo(() => {
