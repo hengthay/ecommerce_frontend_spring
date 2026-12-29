@@ -320,8 +320,6 @@ const MainCatalog = () => {
           )}
         </section>
       </div>
-
-
     </div>
   );
 };

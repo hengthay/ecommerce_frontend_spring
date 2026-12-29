@@ -124,7 +124,7 @@ export const deactivateAddress = createAsyncThunk<
   { rejectValue: string}>
   ('addresses/deactivateAddress', async (id, thunkAPI) => {
     try {
-      const response = await axiosConfig.delete<number>(`/addresses/${id}`);
+      const response = await axiosConfig.delete<number>(`/addresses/${id}/deactivate`);
 
       if(response?.data) return id;
 
@@ -144,7 +144,7 @@ export const reactivateAddress = createAsyncThunk<
   { rejectValue: string}>
   ('addresses/reactivateAddress', async (id, thunkAPI) => {
     try {
-      const response = await axiosConfig.patch<number>(`/addresses/${id}/activate`);
+      const response = await axiosConfig.patch<number>(`/addresses/${id}/reactivate`);
 
       if(response?.data) return id;
 
@@ -177,6 +177,7 @@ const addressSlice = createSlice({
   initialState,
   reducers: {
     resetAddressStatus: (state) => {
+      state.status = "idle";
       state.myAddressStatus = "idle";
       state.myAddressStatusDetail = "idle";
     }
